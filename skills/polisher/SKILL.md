@@ -1,7 +1,8 @@
 ---
 name: polisher
-description: Finishing pass — applies the safe list of mechanical refactors to changed code, reports the rest.
-disable-model-invocation: true
+description: >-
+  Polishes changed code. Finds spots that are easy to mess up, hard to understand, or hard to reason about. Fixes
+  them with small moves that keep behaviour, and reports the rest. Do not invoke on your own initiative.
 ---
 
 # Polisher

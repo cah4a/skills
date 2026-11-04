@@ -104,3 +104,10 @@ for the change. Do not edit source directly.
 - **Persisted shape** — old records, old clients, queued messages against the new code; the migration path.
 - **Ordering** — code assumes an order of events or results that the source does not guarantee.
 - **Environment** — works locally: paths, env vars, permissions, case sensitivity, production flags.
+
+#### Tests
+
+- **Tests the how** — a test that pins how the code is written: mocked internal collaborators, call order, private
+  state, exact query text. A correct refactor fails it; a wrong behaviour passes it.
+- **Untested requirement** — a tricky flow or requirement of the change with no test that exercises it: every trigger
+  found above, every state, boundary, race, and failure path. Name the missing test.
