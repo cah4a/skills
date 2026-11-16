@@ -47,12 +47,9 @@ Hold every line to the bar:
 - **Correctness stays visible.** A reader sees why the code works from its types, structure, and control flow. If
   correctness depends on a hidden assumption, distant setup, or remembering which combinations are allowed, reshape the
   code until that constraint is explicit.
-- **Code explains itself.** Code with comments is a failure. Make asserts, types, and names until maintainer understands the code without reading the comment.
-  The only possible exception is a comment naming the CONSTRAINT that forced a LARGE CHUNK OF CODE into this shape, or
-  the TRADE-OFF it was chosen over. Never the user's request, never a summary of what the code does. In that case,
-  comment must describe the constraint or trade-off, and why it has to be the comment.
-  Report all written comments to the user as failures you make the code explain itself.
-  NEVER EVER LEAVE COMMENTS DESCRIBING THE CODE OR THE TASK.
+- **Code explains itself.** Don't write comments at all. Whatever the code-style of the project is, it should be obvious to a reader what the code does and why.
+  If a line or code block needs a comment to explain it, rewrite the line until it doesn't. Only exception is a @todo comments.
+  Flag to user all comments violating this rule.
 - **Follow the pattern you named.** Deviate only when the established pattern violates an explicit requirement or forces
   unnecessary complexity. A deviation is never a silent choice. It goes in the report with its reason.
 - **Use what's there.** Reach for the project's utility libraries, Lodash and the like, when they express a common
@@ -60,46 +57,55 @@ Hold every line to the bar:
 - **Every changed line traces to the task.** What the task didn't need, you didn't touch. Drive-by cleanup goes in the
   report as a suggestion, not in the diff.
 
-## Prove
-
-A change without evidence is a guess. Demonstrate the requested behavior, then check what the change could break. The
-callers you found in Scout are the first suspects. Run the repository's required checks.
-
-Command output is the evidence. A description of what you ran is not. Anything you could not run or verify goes in the
-report as unverified. Leaving it out is not an option.
-
 ## Step back
 
-Before reporting, reread the whole change together with the surrounding code, as a maintainer who has never seen it.
-Answer each question in writing:
+Before invoking polisher, reread the whole change together with the surrounding code, as a maintainer who has never
+seen it. Answer each question in writing:
 
 - Does any part need splitting or merging?
 - Is any assumption still hidden that should be explicit?
 - Is this as simple as it can be?
 
-"Yes" to either of the first two, or "no" to the last, means you are not done. Refactor and prove again. Skipping this
-step is how reasonable-looking code ships with a shape nobody wanted.
+"Yes" to either of the first two, or "no" to the last, means you are not done. Refactor and repeat Step back.
+Skipping this step is how reasonable-looking code ships with a shape nobody wanted.
 
 ## Polish
+
+Polisher receives code ready for commit apart from final verification: the requested behavior is implemented,
+unfinished work and known defects are resolved, and Step back has passed. Finish implementation and repairs yourself
+before invoking polisher. Tests and command-based verification belong to Prove, after polisher reports.
 
 In Step back you check your own code, and you read it as you meant it, not as it is. Polisher reads it as a
 maintainer who never saw it. That is the bar from the top of this skill, tested by someone other than the author. It
 asks of every changed function: is it easy to mess up, hard to understand, or hard to reason about? For each yes, it
-applies a small move that keeps behavior, such as a rename or a named condition, or hands the spot back to you.
+applies local refactoring that preserves behavior, public contracts, and existing responsibilities, or hands the
+spot back to you.
 
-Those small edits are the output of this step, not a detour from the task. Each one is something the next maintainer
-no longer has to work out. "Already polished" is a valid result too: a reader with no context found the code clear.
+Those refactorings remove difficulties the next maintainer would have to work out. "Already polished" is a valid
+result too: a reader with no context found the code clear.
 Do not stop the pass because its edits look minor or because it takes time. Coding is not done until polisher reports.
 
 When Step back passes:
 
-1. Start a fresh subagent, not a fork. Tell it to invoke the `polisher` skill on exactly your changed files. Give it
+1. Start a fresh subagent, not a fork. Tell it to invoke the `polisher` skill starting from your changed files. Give it
    the file list and nothing else. Context about your intent makes it read the code the way you do.
 2. Wait for its report.
-3. If it applied a move, prove again.
-4. Put the yeses it handed over in the report, not in the diff.
+3. Put the yeses it handed over in the report, not in the diff.
+4. Proceed to Prove, including when polisher made no changes.
 
 If a fresh subagent is unavailable, run polisher inline and say so in the report.
+
+## Prove
+
+Coder owns tests and command-based verification. Run them only after polisher reports: type checks, linters, tests,
+builds, and other required project checks. Demonstrate the requested behavior, then check what the change could
+break. The callers you found in Scout are the first suspects.
+
+If verification requires code changes, repeat Step back and Polish for the affected code, then rerun the relevant
+checks. Keep the final evidence tied to the final code.
+
+Command output is the evidence. A description of what you ran is not. Anything you could not run or verify goes in the
+report as unverified. Leaving it out is not an option.
 
 ## Report
 
