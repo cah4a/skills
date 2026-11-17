@@ -48,8 +48,12 @@ If you only reviewed part of the change, state that scope explicitly.
 
 ## Output
 
-Present findings in a list: where, trigger, what breaks, blast radius. Then the unverified list.
-When something breaks, say so directly: what triggers it, what fails, and how far the damage reaches.
+Assign each finding a number, so the invoker can reference it.
+Score each finding on severity level S1-S4 where S1 is catastrophic, and S4 is minor failures.
+Score unverified concerns as if they were true.
+Sort them by severity, severest first.
+Present each finding: severity, where, what triggers it, what breaks or fails, blast radius, how to fix it in 1 phrase, fix size.
+
 Never fix it; every fix is the invoker's call. If the invoker then asks to fix a finding, invoke the `coder` skill
 for the change. Do not edit source directly.
 

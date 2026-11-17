@@ -11,6 +11,12 @@ Make the code easier to understand, change, and reason about. Reshape its local 
 concrete difficulty for the reader. Apply improvements whose effect you can explain from the code. Bring broader
 design choices back to the invoker.
 
+Before editing, load [coder](../coder/SKILL.md). Apply its Scout, Design, Write, and Step back sections within
+this skill's scope. All editing rules apply, including the comment rule.
+
+For this pass, use the workflow and output below instead of coder's Polish, Prove, and Report sections.
+Do not invoke another polisher.
+
 ## Judgment
 
 Ask these three questions of each changed function and the logic it depends on:
@@ -83,7 +89,7 @@ Choose moves by their effect on the reader. Combine them when that produces a cl
 - **Rename** — a local, parameter, or private function whose name no longer says what it holds or does. Preserve
   property keys when changing shorthand or destructured bindings.
 - **Comment into code** — a comment that says what the next lines do; rename and restructure until the comment is
-  redundant, then delete it. A comment carrying why, an external constraint or a workaround's reason, stays.
+  redundant, then delete it.
 - **Split variable** — one variable reassigned for a second purpose; the second purpose gets its own name.
 
 #### Expressions
