@@ -62,6 +62,7 @@ is necessary.
 ## Output
 
 Present your findings in a list, why it's complex or hard to reason about, and a recommended strategy to simplify it.
+Label each finding `S1`, `S2`, so the invoker can reference it.
 Let invoker decide how to act on each one. If the invoker then asks to apply a finding, invoke the `coder` skill
 for the change. Do not edit source directly.
 

@@ -48,7 +48,7 @@ If you only reviewed part of the change, state that scope explicitly.
 
 ## Output
 
-Assign each finding a number, so the invoker can reference it.
+Label each finding `L1`, `L2`, so the invoker can reference it.
 Score each finding on severity level S1-S4 where S1 is catastrophic, and S4 is minor failures.
 Score unverified concerns as if they were true.
 Sort them by severity, severest first.

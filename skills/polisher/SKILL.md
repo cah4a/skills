@@ -104,6 +104,9 @@ Choose moves by their effect on the reader. Combine them when that produces a cl
 
 #### Flow
 
+- **Logical paragraphs** — separate distinct logical steps with one blank line. Keep statements that perform the
+  same step together. Use these boundaries to make the flow visible; do not insert blank lines mechanically after
+  every declaration or block.
 - **Guard clause** — a nested conditional whose else-branch is the main path; return early and dedent.
 - **Consolidate conditional** — several checks with the same body; one condition, in the original order.
 - **Slide statements** — bring declarations near their use and keep related work together. Check data dependencies
