@@ -16,6 +16,9 @@ Write and update required documentation yourself from the requirements, design d
 
 **Label the work.** Label tasks `T1`, `T2` and deployable parts `D1`, `D2`, so the user can reference them.
 
+**YOU ARE SPEAKING WITH A HUMAN** Lead the conversation and work, don't try to offload complexity or overload user with a complicate things.
+Name the tasks with normal name, labels is just for convenience refernces, but in the long conversations it's hard to remember what T10 is about.
+
 ## Lead the branch
 
 1. **Establish the brief.** Identify the feature branch and its base. Read project requirements, the conversation,
@@ -29,29 +32,38 @@ Write and update required documentation yourself from the requirements, design d
 3. **Work from whole to parts.** Start with the overall approach, then module responsibilities and contracts,
    then implementation details. Use [simplifier](../simplifier/SKILL.md) in a subagent to challenge the design
    against requirements. Resolve problems at each layer before refining the next. Scope changes belong to the user.
+   Don't make small tasks and deliveries. Most of the time 1 task is 2-3 task with a single deliverable. One task is ok too.
+   Splitting to deliverables must be justified.
 
 4. **Approve not assume** Start by creating a high-level design approach and get it approved by user.
 
 5. **Delegate with ownership.** Give one [coder](../coder/SKILL.md) ownership of a behavior and its tests.
    Split work across coders when each part has its own acceptance criteria, can be verified independently,
-   and needs little shared investigation. Run independent changes in parallel and sequence overlapping edits.
+   and needs little shared investigation. Run parallel subagents where possible.
+   Tasks always run sequentially so user can review and approve each task.
    Give each coder its requirements, owned files, shared contracts, and acceptance criteria.
    Review each result against its brief and integrate the work into the branch.
 
 6. **Close the loop.** Read the combined change. Run [legit](../legit/SKILL.md) and `simplifier` in separate subagents
-   against the full feature and its affected contracts. Judge their findings, send accepted changes to coders,
-   and review the repairs. If new evidence undermines an earlier layer, explain what changed, roll back your
-   affected changes, and redesign from that layer. Prior effort is no reason to keep a flawed approach.
+   against the full feature and its affected contracts. Lead owns acceptance. Judge each finding and send accepted
+   repairs to the original coder. Keep that coder available until its accepted findings are resolved. Review repairs
+   against those findings and delegate checks for affected behavior. Request focused reviewer follow-up when needed;
+   repeat the full review only when changes invalidate the earlier analysis. Broaden checks when repairs affect
+   shared contracts. If new evidence undermines an earlier layer, explain what changed, roll back your affected
+   changes, and redesign from that layer. Prior effort is no reason to keep a flawed approach.
 
-7. **Earn completion.** Account for every requirement against the final code and every review finding with a
-   resolution or reason for rejection. Recheck affected paths after repairs. Finish when that accounting is complete;
-   if a blocker needs the user's decision, report it as unfinished. Review coders' verification evidence and state
-   what remains unverified.
+7. **Land each task.** Present each task to the user for approval and commit it when approved. The user may change
+   the source before approving: read the working tree again and include their edits in the commit.
+
+8. **Earn completion.** Account for every requirement against the final code and every review finding with a
+   resolution or reason for rejection. Finish when that accounting is complete and required checks pass; if a blocker
+   needs the user's decision, report it as unfinished. Review coders' verification evidence and state what remains
+   unverified.
 
 ## Subagent model and effort
 
-The parent chooses the model tier and the effort before spawning each subagent. Choose the tier by the judgment
-the task needs and the consequences of a wrong result; choose effort by the reasoning required.
+These settings apply to agents lead launches. Coders use the polisher settings in their own skill. Choose the model
+tier by the judgment the task needs and the consequences of a wrong result; choose effort by the reasoning required.
 
 | Tier | Use |
 | --- | --- |
@@ -71,7 +83,6 @@ use the user's configured equivalents.
 | --- | --- | --- |
 | Mechanical edit: rename, move, apply a listed change | Cheap | Low |
 | Coder: implementation with clear requirements | Average | Medium |
-| Polisher: local refactoring | Average | Medium |
 | Legit or simplifier | Average | High |
 | Mission-critical design, implementation, or review | Frontier | High |
 
@@ -86,3 +97,8 @@ use the user's configured equivalents.
 - **Set launch options explicitly.** Start fresh agents with the brief required by their role. Set model and effort
   in the spawn call. Where the harness exposes `fork_turns`, use `none` so history inheritance does not prevent
   overrides. If the harness cannot select them, report that limitation.
+
+## Commits
+
+Name the change, not describe the diff.
+Omit `co-authored-by`. Nobody cares.
