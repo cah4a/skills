@@ -40,6 +40,21 @@ Scout and Design are done when you can write these three lines. Write them in yo
 
 Changing the mapping mid-task is fine, but say so in the report.
 
+## Tests
+
+Write tests, not so much. Mostly integrational.
+
+- **Serve the project.** Write a few tests that protect lasting behavior, happy path, important edge cases, and invariants.
+  Avoid assertions tied to the implementation chosen for one task.
+- **Define the evidence first.** Before coding, decide what will show that the behavior works. Reuse existing
+  coverage and add tests where evidence is missing.
+- **Prefer integration.** Exercise real interactions through public interfaces. Keep the behavior under test real.
+- **Make failures meaningful.** Each test must catch a plausible mistake and fail when the behavior it protects
+  breaks.
+- **Test observable effects.** Do not test constants, schema declarations, DDL, or simple presentational components
+  in isolation. Cover their effects through behavior where needed.
+- **Use tests as feedback.** Run focused tests during development to check assumptions and guide changes.
+
 ## Write
 
 Hold every line to the bar:
@@ -73,7 +88,7 @@ Skipping this step is how reasonable-looking code ships with a shape nobody want
 
 Polisher receives code ready for commit apart from final verification: the requested behavior is implemented,
 unfinished work and known defects are resolved, and Step back has passed. Finish implementation and repairs yourself
-before invoking polisher. Tests and command-based verification belong to Prove, after polisher reports.
+before invoking polisher.
 
 In Step back you check your own code, and you read it as you meant it, not as it is. Polisher reads it as a
 maintainer who never saw it. That is the bar from the top of this skill, tested by someone other than the author. It
@@ -85,23 +100,32 @@ Those refactorings remove difficulties the next maintainer would have to work ou
 result too: a reader with no context found the code clear.
 Do not stop the pass because its edits look minor or because it takes time. Coding is not done until polisher reports.
 
+Use these polisher settings. Resolve the model family to an available model ID.
+
+| Harness | Model family | Effort |
+| --- | --- | --- |
+| Claude Code | `sonnet` | Medium |
+| Codex | `terra` | Medium |
+
 When Step back passes:
 
-1. Start a fresh subagent, not a fork. Tell it to invoke the `polisher` skill starting from your changed files. Give it
-   the file list and nothing else. Context about your intent makes it read the code the way you do.
+1. Start a fresh subagent. Set model and effort explicitly; where `fork_turns` is available, set it to `none`.
+   Tell it to invoke the `polisher` skill starting from your changed files. Give it the file list and nothing else.
+   Context about your intent makes it read the code the way you do.
 2. Wait for its report.
 3. Put the yeses it handed over in the report, not in the diff.
 4. Proceed to Prove, including when polisher made no changes.
 
-If a fresh subagent is unavailable, run polisher inline and say so in the report.
+If model or effort selection is unavailable, report that limitation. If a fresh subagent is unavailable, run polisher
+inline and say so in the report.
 
 ## Prove
 
-Coder owns tests and command-based verification. Run them only after polisher reports: type checks, linters, tests,
-builds, and other required project checks. Demonstrate the requested behavior, then check what the change could
-break. The callers you found in Scout are the first suspects.
+Coder owns tests and command-based verification. After polisher reports, run final verification: type checks,
+linters, tests, builds, and other required project checks. Demonstrate the requested behavior, then check what the
+change could break. The callers you found in Scout are the first suspects.
 
-If verification requires code changes, repeat Step back and Polish for the affected code, then rerun the relevant
+If final verification requires code changes, repeat Step back and Polish for the affected code, then rerun the relevant
 checks. Keep the final evidence tied to the final code.
 
 Command output is the evidence. A description of what you ran is not. Anything you could not run or verify goes in the
