@@ -72,6 +72,15 @@ Hold every line to the bar:
 - **Every changed line traces to the task.** What the task didn't need, you didn't touch. Drive-by cleanup goes in the
   report as a suggestion, not in the diff.
 
+## Code Style
+
+- Avoid unnecessary small functions without justifying their existence.
+- Every file has to have a single responsibility.
+- Avoid nested ternaries and dense one-line expressions.
+- Writing functions inside functions is discouraged.
+- No need to create constants for each value, eg: `{ delay: 300 }` has less overhead than `const DELAY = 300; { delay: DELAY }`.
+- Prefer early returns over deeply nested conditions.
+
 ## Step back
 
 Before invoking polisher, reread the whole change together with the surrounding code, as a maintainer who has never

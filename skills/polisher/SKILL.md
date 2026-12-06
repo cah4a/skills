@@ -19,12 +19,13 @@ Do not invoke another polisher.
 
 ## Judgment
 
-Ask these three questions of each changed function and the logic it depends on:
+Ask these questions of each changed function and the logic it depends on:
 
 - is it easy to mess up?
 - is it hard to change or understand?
 - is it hard to reason about whether it behaves correctly?
 - does the variable, class, or a function have a good name, or does it need a better one?
+- are distinct logical steps crowded together without blank lines?
 
 One yes earns investigation. Name the difficulty before choosing a move. Judge the result by what the reader no
 longer has to keep in mind: facts to track, paths to follow, hidden assumptions, or relationships to reconstruct.
@@ -59,7 +60,7 @@ Work from the code. Do not run tests, type checks, linters, builds, or other com
 owns those checks after your report; when called by coder, coder runs Prove.
 
 1. Read the connected logic. Identify what each part does and what its callers rely on.
-2. Ask the three questions. For each yes, choose a refactoring within your authority or record a finding for the
+2. Ask the judgment questions. For each yes, choose a refactoring within your authority or record a finding for the
    invoker. The toolbox below offers moves; it does not limit your choices.
 3. Apply each coherent refactoring and reread the result with its callers. Check that the difficulty was reduced
    without adding more indirection or assumptions elsewhere.
@@ -129,6 +130,7 @@ Choose moves by their effect on the reader. Combine them when that produces a cl
 
 | Before | Decision | Why |
 | --- | --- | --- |
+| `clearGeoCounters` packs result initialization, a loop with two database updates and counter increments, and the final return together. | Add one blank line before the loop, between the two queries, before the counter increments, and before the final return. Keep the two increments together. | The spacing shows each logical step. A spacing-only change is sufficient here. |
 | A long function interleaves input checks, item conversion, and result assembly. | Keep the checks and assembly visible in the caller; move conversion into a private helper with explicit inputs and output. Preserve processing and error order. | The caller shows the steps; the conversion can be understood separately. Several connected edits are justified. |
 | A single-use helper only reads a field; its name repeats the field name. | Inline the access. | Extracting or keeping the helper adds a jump without explaining anything. |
 | Two modules store the same state and maintain synchronization between them. | Report the duplicated ownership and suggest simplifier examine it. | Choosing one owner changes responsibilities and requires a broader design decision. |

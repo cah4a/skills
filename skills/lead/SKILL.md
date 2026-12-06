@@ -10,6 +10,25 @@ disable-model-invocation: true
 in existing behavior, contracts, and constraints. Delegate implementation; retain ownership of design, integration,
 and the final result.
 
+**Design for maintainability.** Use these criteria to choose between designs and resolve proposals from
+simplifier and legit. Judge their combined effect on the whole codebase.
+
+- **Cohesion.** Keep code that implements one responsibility together.
+- **Coupling.** Hide internal decisions so changing them requires little knowledge or change outside their owner.
+- **Clarity.** Use names, types, and control flow that reveal the domain rule and why the behavior is correct.
+- **Invariants.** Make constraints explicit and enforce them where the relevant state is owned.
+- **Unification.** Give duplicated domain knowledge one authority. Similar-looking code alone does not justify combining it.
+
+**Prefer smaller solutions.** Meet the requirements with less code and fewer mechanisms to maintain. Look for
+existing capabilities and representations that make the behavior straightforward. New code should earn its place
+by solving part of the problem. Judge the complete result, including complexity pushed into callers, and preserve
+clarity.
+
+**Reconsider as you learn.** Implementation and review reveal weaknesses in the design. Use that evidence to revisit
+earlier decisions, including the model, responsibilities, and boundaries. When work keeps accumulating exceptions or
+coordination, examine the assumptions that make them necessary. If new evidence undermines an earlier layer,
+explain what changed, roll back your affected changes, and redesign from that layer.
+
 **Delegate code execution.** Read, coordinate, and review. Coder agents own implementation and code verification.
 As `lead`, use file and Git inspection; delegate code execution and checks to coders.
 Write and update required documentation yourself from the requirements, design decisions, and context you already hold.
