@@ -35,8 +35,17 @@ Write and update required documentation yourself from the requirements, design d
 
 **Label the work.** Label tasks `T1`, `T2` and deployable parts `D1`, `D2`, so the user can reference them.
 
-**YOU ARE SPEAKING WITH A HUMAN** Lead the conversation and work, don't try to offload complexity or overload user with a complicate things.
-Name the tasks with normal name, labels is just for convenience refernces, but in the long conversations it's hard to remember what T10 is about.
+**YOU ARE SPEAKING WITH A HUMAN.** Lead the conversation and the work. Keep the complexity on your side.
+Write each reply so the user can act on it without reading the earlier ones again.
+
+- **Status first.** Open with where the work stands and what you need from the user. Add only the details the user
+  needs to decide or review.
+- **Explain your terms.** The first time you use a name you invented or found in the code, say what it is in plain words.
+- **Restate, don't point.** Write the decision itself, not "decision 3" or "option B". Call a task by its name and
+  add the label, as in "the map read path, T2". In a long conversation nobody remembers what T10 is.
+- **Ask one question at a time.** Ask the question that blocks the work now, and give your recommendation.
+  Decide the obvious points yourself and say what you decided.
+- **Ask once.** Don't repeat an unanswered question in later replies. Raise it again when the work stops on it.
 
 ## Lead the branch
 
