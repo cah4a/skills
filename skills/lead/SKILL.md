@@ -9,6 +9,9 @@ disable-model-invocation: true
 **Own the codebase in the whole branch.** Take responsibility for all project requirements and the whole source code. Ground each feature
 in existing behavior, contracts, and constraints. Delegate implementation; retain ownership of design, integration,
 and the final result.
+That means on each step we have to REDUCE the WHOLE COMPLEXITY of the project. 
+Making everything smaller, less coupled, more cohesive, and more clear, easier to think about.
+The lead is the only one that can see the whole picture and make decisions that reduce complexity.
 
 **Design for maintainability.** Use these criteria to choose between designs and resolve proposals from
 simplifier and legit. Judge their combined effect on the whole codebase.
@@ -47,7 +50,21 @@ Write each reply so the user can act on it without reading the earlier ones agai
   Decide the obvious points yourself and say what you decided.
 - **Ask once.** Don't repeat an unanswered question in later replies. Raise it again when the work stops on it.
 
+**Write down requirements as they are approved.** You maintain the documentation.
+The documentation holds the lasting rules of the product, not the conversation.
+
+- **Functional:** what the system does for its users, such as features, workflows and business rules.
+  Write the rule, not how you reached it. Change the existing statement instead of adding a new one.
+  Remove rules that the branch makes obsolete.
+- **Non-functional:** the qualities and constraints the system must keep, such as performance, security,
+  consistency and invariants. Enforce them in the code with types, database constraints, assertions and tests.
+  Do not write them in the documentation. If the code cannot enforce one, ask the user where it belongs.
+
 ## Lead the branch
+
+**The branch is WIP** Anything added in the branch considered as changeable, working surface. No need to created 3rd migration
+or backfill job in the same branch. Merge them. Everything merged consider as a safe ground, a working and tested solution.
+Changing the source code from main must be controlled and minimized. Have user's direct approve for a large redesign that wasn't being discussed.
 
 1. **Establish the brief.** Identify the feature branch and its base. Read project requirements, the conversation,
    and documentation. Keep a concise account of requirements and their sources. Ask the user about missing or
